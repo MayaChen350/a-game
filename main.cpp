@@ -1,16 +1,59 @@
 #include <iostream>
+#include <raylib-cpp.hpp>
+#include <thread>
 
-// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+void render();
+
+void listen_for_input();
+
+auto ballPos = raylib::Vector2(GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f);
+constexpr auto ballSpeed = 5.0f;
+
 int main() {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
-    auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
+    InitWindow(800, 600, "Hello World");
 
-    for (int i = 1; i <= 5; i++) {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
+    SetTargetFPS(60);
+    if (IsWindowReady()) {
+        while (!WindowShouldClose()) {
+            render();
+            listen_for_input();
+        }
     }
 
-    return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
+    CloseWindow();
+}
+
+void render() {
+    BeginDrawing();
+
+    ClearBackground(BLACK);
+    DrawCircleV(ballPos, 20.0f, RED);
+
+    EndDrawing();
+}
+
+int keyPressed = -1;
+
+void listen_for_input() {
+    keyPressed = IsKeyDown(keyPressed) ? keyPressed : GetKeyPressed();
+
+    switch (keyPressed) {
+        case KEY_W:
+            ballPos.y -= ballSpeed;
+            break;
+        case KEY_S:
+            ballPos.y += ballSpeed;
+            break;
+        case KEY_A:
+            ballPos.x -= ballSpeed;
+            break;
+        case KEY_D:
+            ballPos.x += ballSpeed;
+            break;
+        case 0:
+            keyPressed = -1;
+            break;
+        default:
+            break;
+    }
 }
